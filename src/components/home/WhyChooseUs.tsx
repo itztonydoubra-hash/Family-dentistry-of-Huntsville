@@ -1,91 +1,101 @@
 import { useInView } from 'react-intersection-observer';
-import { Monitor, Heart, Users, Fingerprint, CreditCard, Award } from 'lucide-react';
+import { Monitor, Heart, Users, Fingerprint, CreditCard, Award, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const reasons = [
-  { icon: Monitor,     title: 'State-of-the-Art Technology',  body: 'Digital X-rays, 3D imaging and the latest dental equipment for precise diagnosis and superior results.', n: '01' },
-  { icon: Heart,       title: 'Comfortable Environment',       body: 'Every detail of our office is designed to put you at ease — from the moment you walk in the door.', n: '02' },
-  { icon: Users,       title: 'All Ages Welcome',              body: 'From your child\'s first visit to grandparent\'s dental care — we treat the whole family under one roof.', n: '03' },
-  { icon: Fingerprint, title: 'Personalized Treatment Plans',  body: 'No cookie-cutter care here. Every treatment plan is tailored to your unique needs and goals.', n: '04' },
-  { icon: CreditCard,  title: 'Flexible Financing Options',    body: 'We accept most insurance plans and offer CareCredit financing to make quality care affordable.', n: '05' },
-  { icon: Award,       title: 'Experienced, Caring Team',      body: 'Years of experience, continuous education and genuine passion for patient outcomes drive everything we do.', n: '06' },
+  { icon: Monitor,     title:'State-of-the-Art Tech',    body:'Digital X-rays, 3D imaging, intraoral cameras — the latest tools for precise, effective care.',   n:'01', accent:'bg-red-light text-red'    },
+  { icon: Heart,       title:'Comfortable Environment',  body:'Every detail of our Huntsville office is designed to put you at ease from the moment you arrive.',   n:'02', accent:'bg-gold-light text-gold'  },
+  { icon: Users,       title:'All Ages Welcome',         body:'Family dentistry means exactly that — we care for everyone from your baby\'s first tooth to grandma.', n:'03', accent:'bg-cream-dark text-ink'   },
+  { icon: Fingerprint, title:'Personalized Plans',       body:'We build your treatment plan around your goals, timeline and budget — not a one-size-fits-all approach.', n:'04', accent:'bg-red-light text-red'    },
+  { icon: CreditCard,  title:'Flexible Financing',       body:'Most insurance accepted, plus CareCredit and other options. Quality dental care shouldn\'t be out of reach.', n:'05', accent:'bg-gold-light text-gold'  },
+  { icon: Award,       title:'Experienced & Caring',     body:'Years of clinical excellence, continuous education and a genuine passion for each patient\'s outcomes.',    n:'06', accent:'bg-cream-dark text-ink'   },
 ];
 
 export default function WhyChooseUs() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 });
 
   return (
-    <section className="section overflow-hidden" ref={ref}
-      style={{ background: 'linear-gradient(to bottom right, #fff9f0 0%, #fdfcf8 100%)' }}>
-      <div className="wrap">
+    <section className="section bg-warm-gradient relative overflow-hidden" ref={ref}>
+      {/* Wavy top */}
+      <div className="wave-top" aria-hidden="true">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+          <path d="M0,30 C200,60 400,0 600,30 C800,60 1000,0 1200,30 L1200,0 L0,0 Z" fill="#1a1008"/>
+        </svg>
+      </div>
 
-        {/* ── HEADER ── */}
-        <div className={`mb-16 ${inView ? 'animate-fade-up' : 'opacity-0'}`}>
-          <span className="sans-label text-crimson-700 mb-3 block">Why Choose Us</span>
-          <h2 className="font-fredoka text-4xl sm:text-5xl lg:text-6xl text-ink">
-            More Than Just<br />
-            <span className="italic text-crimson-700">a Dentist.</span>
-          </h2>
-          <div className="accent-line mt-5" />
+      <div className="wrap">
+        {/* Header */}
+        <div className={`mb-14 ${inView?'animate-slide-up':'opacity-0'}`}>
+          <span className="tag-red mb-3">Why Choose Us</span>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-2">
+            <h2 className="display-lg text-ink">
+              Six Reasons Families<br/>
+              <span className="text-red-gold">Choose Us Every Time.</span>
+            </h2>
+            <Link to="/about" className="btn-outline inline-flex shrink-0 self-start sm:self-auto">
+              Learn More <ArrowRight size={14}/>
+            </Link>
+          </div>
         </div>
 
-        {/* ── GRID with big image ── */}
-        <div className="grid lg:grid-cols-[1fr_1fr] gap-16 items-start">
+        {/* Two-column layout */}
+        <div className="grid lg:grid-cols-2 gap-6 items-start">
 
-          {/* Left — reasons list editorial style */}
-          <div className="space-y-0">
+          {/* Left — reasons */}
+          <div className="space-y-3">
             {reasons.map((r, i) => {
               const Icon = r.icon;
               return (
                 <div key={r.title}
-                  className={`flex gap-6 py-7 border-b border-gray-100 group hover:bg-crimson-50 hover:px-5 transition-all duration-300 cursor-default ${inView ? 'animate-fade-up' : 'opacity-0'}`}
-                  style={{ animationDelay: `${i * 70}ms` }}>
-                  <div className="shrink-0 pt-1">
-                    <div className="w-10 h-10 bg-crimson-700 flex items-center justify-center group-hover:bg-crimson-800 transition-colors">
-                      <Icon size={18} className="text-white" />
-                    </div>
+                  className={`card p-5 flex gap-4 items-start hover-lift ${inView?'animate-slide-right':'opacity-0'}`}
+                  style={{animationDelay:`${i*70}ms`}}>
+                  <div className={`w-10 h-10 ${r.accent} rounded-2xl flex items-center justify-center shrink-0`}>
+                    <Icon size={18}/>
                   </div>
-                  <div>
-                    <div className="flex items-center gap-3 mb-1.5">
-                      <span className="font-fredoka font-bold text-ink text-base">{r.title}</span>
-                      <span className="text-crimson-700/20 text-xs font-bold">{r.n}</span>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-extrabold text-ink text-sm">{r.title}</h3>
+                      <span className="text-xs text-sand-dark font-bold ml-auto">{r.n}</span>
                     </div>
-                    <p className="text-gray-500 text-sm leading-relaxed">{r.body}</p>
+                    <p className="text-ink/55 text-xs leading-relaxed">{r.body}</p>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {/* Right — stacked images */}
-          <div className={`relative lg:sticky lg:top-28 ${inView ? 'animate-slide-left' : 'opacity-0'}`}>
-            <div className="relative">
-              <img
-                src="https://images.unsplash.com/photo-1606811842220-cf3d84bbedc2?w=600&h=700&fit=crop&q=85"
-                alt="Our dental team"
-                className="w-full h-80 sm:h-[480px] object-cover shadow-float"
-                loading="lazy"
-              />
-              {/* Overlay text */}
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-ink to-transparent p-6">
-                <p className="font-fredoka text-white text-xl italic">"We treat every patient like our own family."</p>
-                <p className="text-white/50 text-xs mt-2">— Family Dentistry of Huntsville Team</p>
+          {/* Right — image + testimonial */}
+          <div className={`space-y-5 ${inView?'animate-slide-left delay-200':'opacity-0'}`}>
+            <div className="relative rounded-4xl overflow-hidden shadow-lift-lg">
+              <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=640&h=480&fit=crop&q=85"
+                alt="Our welcoming dental office in Huntsville TX"
+                className="w-full h-72 sm:h-80 object-cover" loading="lazy"/>
+              <div className="absolute inset-0" style={{background:'linear-gradient(to top, rgba(26,16,8,0.6) 0%, transparent 60%)'}}/>
+              <div className="absolute bottom-6 left-6 right-6">
+                <p className="font-extrabold text-white text-lg leading-tight">
+                  "We treat every patient like our own family."
+                </p>
+                <p className="text-white/55 text-xs mt-1">— The FDH Team, Huntsville, TX</p>
               </div>
-              {/* Top right accent */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gold-500 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="font-fredoka font-bold text-white text-2xl leading-none">TX</div>
-                  <div className="text-white/80 text-[9px] font-bold tracking-wider uppercase mt-1">Licensed</div>
-                </div>
+              {/* Floating badge */}
+              <div className="absolute top-5 right-5 bg-gold-gradient text-white rounded-2xl px-4 py-2 shadow-gold">
+                <div className="font-extrabold text-sm">★★★★★</div>
+                <div className="text-xs opacity-80">5-Star Care</div>
               </div>
             </div>
 
-            {/* Below image — office tag */}
-            <div className="bg-ink text-white p-5 flex items-center gap-4">
-              <div className="font-fredoka text-3xl font-bold text-gold-400">★★★★★</div>
-              <div>
-                <p className="font-bold text-sm">Huntsville's Top-Rated Dental Office</p>
-                <p className="text-white/40 text-xs">Google Reviews · Huntsville, TX</p>
-              </div>
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { n:'100%', l:'Patient Satisfaction' },
+                { n:'5.0',  l:'Google Rating'        },
+                { n:'TX',   l:'State Licensed'        },
+              ].map(s => (
+                <div key={s.l} className="card-warm p-4 text-center hover-lift">
+                  <div className="font-extrabold text-red text-2xl">{s.n}</div>
+                  <div className="text-ink/50 text-xs mt-0.5">{s.l}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
