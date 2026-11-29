@@ -7,7 +7,6 @@ import TestimonialsSection from '../components/home/TestimonialsSection';
 import WhyChooseUs from '../components/home/WhyChooseUs';
 import FAQPreview from '../components/home/FAQPreview';
 import BookingCTA from '../components/home/BookingCTA';
-import DentalJingle from '../components/fun/DentalJingle';
 
 export default function HomePage() {
   return (
@@ -16,7 +15,6 @@ export default function HomePage() {
       <Hero />
       <MissionSection />
       <ServicesGrid />
-      <DentalJingle />
       <TestimonialsSection />
       <TeamPreview />
       <WhyChooseUs />
