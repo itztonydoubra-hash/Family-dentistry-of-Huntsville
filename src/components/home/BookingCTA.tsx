@@ -25,7 +25,7 @@ export default function BookingCTA() {
           {/* Left */}
           <div className={inView ? 'animate-slide-right' : 'opacity-0'}>
             <span className="sans-label text-gold-400 mb-4 block">Start Your Journey</span>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
+            <h2 className="font-fredoka text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
               Your Best Smile<br />
               <span className="italic text-gold-400">Starts Today.</span>
             </h2>
@@ -42,7 +42,7 @@ export default function BookingCTA() {
                 { n: '03', t: 'Your First Appointment', d: 'Arrive, relax and let our team take care of everything else.' },
               ].map(step => (
                 <div key={step.n} className="flex gap-5 items-start">
-                  <div className="font-serif text-3xl font-bold text-gold-500/30 leading-none w-10 shrink-0">{step.n}</div>
+                  <div className="font-fredoka text-3xl font-bold text-gold-500/30 leading-none w-10 shrink-0">{step.n}</div>
                   <div>
                     <div className="text-white font-semibold text-sm">{step.t}</div>
                     <div className="text-white/40 text-xs mt-0.5">{step.d}</div>
@@ -55,7 +55,7 @@ export default function BookingCTA() {
           {/* Right — CTA box */}
           <div className={`bg-cream p-8 sm:p-10 ${inView ? 'animate-slide-left' : 'opacity-0'}`}>
             <div className="w-12 h-1 bg-crimson-700 mb-5" />
-            <h3 className="font-serif text-3xl text-ink mb-2">Book Your Visit</h3>
+            <h3 className="font-fredoka text-3xl text-ink mb-2">Book Your Visit</h3>
             <p className="text-gray-500 text-sm mb-7">New patients welcome. All ages. All services.</p>
 
             <div className="space-y-3">

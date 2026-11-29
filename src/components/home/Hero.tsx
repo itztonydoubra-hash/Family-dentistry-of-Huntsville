@@ -32,7 +32,7 @@ export default function Hero() {
 
           {/* Main headline */}
           <div className="relative z-10 flex-1 flex flex-col justify-center py-12">
-            <h1 className="font-serif text-white leading-[0.95] tracking-tight">
+            <h1 className="font-fredoka text-white leading-[0.95] tracking-tight">
               <span className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl block">Your</span>
               <span className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl block italic text-gold-400">Family</span>
               <span className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl block">Deserves</span>
@@ -75,7 +75,7 @@ export default function Hero() {
 
           {/* Bottom rating badge */}
           <div className="relative z-10 inline-flex items-center gap-3 border border-white/15 bg-white/5 px-5 py-3 self-start">
-            <div className="text-3xl font-serif font-bold text-white">5.0</div>
+            <div className="text-3xl font-fredoka font-bold text-white">5.0</div>
             <div>
               <div className="flex gap-0.5 mb-0.5">
                 {[...Array(5)].map((_, i) => <Star key={i} size={11} className="fill-gold-400 text-gold-400" />)}
@@ -103,7 +103,7 @@ export default function Hero() {
             <div className="flex items-center gap-2 mb-4">
               <div className="w-1.5 h-6 bg-crimson-700" />
               <div>
-                <h2 className="font-serif font-bold text-ink text-base">Request Appointment</h2>
+                <h2 className="font-fredoka font-bold text-ink text-base">Request Appointment</h2>
                 <p className="text-gray-400 text-xs">We'll confirm within 2 hours</p>
               </div>
             </div>

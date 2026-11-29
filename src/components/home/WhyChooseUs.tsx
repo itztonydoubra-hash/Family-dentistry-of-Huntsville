@@ -21,7 +21,7 @@ export default function WhyChooseUs() {
         {/* ── HEADER ── */}
         <div className={`mb-16 ${inView ? 'animate-fade-up' : 'opacity-0'}`}>
           <span className="sans-label text-crimson-700 mb-3 block">Why Choose Us</span>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-ink">
+          <h2 className="font-fredoka text-4xl sm:text-5xl lg:text-6xl text-ink">
             More Than Just<br />
             <span className="italic text-crimson-700">a Dentist.</span>
           </h2>
@@ -46,7 +46,7 @@ export default function WhyChooseUs() {
                   </div>
                   <div>
                     <div className="flex items-center gap-3 mb-1.5">
-                      <span className="font-serif font-bold text-ink text-base">{r.title}</span>
+                      <span className="font-fredoka font-bold text-ink text-base">{r.title}</span>
                       <span className="text-crimson-700/20 text-xs font-bold">{r.n}</span>
                     </div>
                     <p className="text-gray-500 text-sm leading-relaxed">{r.body}</p>
@@ -67,13 +67,13 @@ export default function WhyChooseUs() {
               />
               {/* Overlay text */}
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-ink to-transparent p-6">
-                <p className="font-serif text-white text-xl italic">"We treat every patient like our own family."</p>
+                <p className="font-fredoka text-white text-xl italic">"We treat every patient like our own family."</p>
                 <p className="text-white/50 text-xs mt-2">— Family Dentistry of Huntsville Team</p>
               </div>
               {/* Top right accent */}
               <div className="absolute top-0 right-0 w-24 h-24 bg-gold-500 flex items-center justify-center">
                 <div className="text-center">
-                  <div className="font-serif font-bold text-white text-2xl leading-none">TX</div>
+                  <div className="font-fredoka font-bold text-white text-2xl leading-none">TX</div>
                   <div className="text-white/80 text-[9px] font-bold tracking-wider uppercase mt-1">Licensed</div>
                 </div>
               </div>
@@ -81,7 +81,7 @@ export default function WhyChooseUs() {
 
             {/* Below image — office tag */}
             <div className="bg-ink text-white p-5 flex items-center gap-4">
-              <div className="font-serif text-3xl font-bold text-gold-400">★★★★★</div>
+              <div className="font-fredoka text-3xl font-bold text-gold-400">★★★★★</div>
               <div>
                 <p className="font-bold text-sm">Huntsville's Top-Rated Dental Office</p>
                 <p className="text-white/40 text-xs">Google Reviews · Huntsville, TX</p>

@@ -21,7 +21,7 @@ export default function Footer() {
                 </svg>
               </div>
               <div>
-                <div className="font-serif font-bold text-white text-sm leading-tight">Family Dentistry</div>
+                <div className="font-fredoka font-bold text-white text-sm leading-tight">Family Dentistry</div>
                 <div className="text-crimson-400 text-[9px] font-bold tracking-widest uppercase">of Huntsville, TX</div>
               </div>
             </div>

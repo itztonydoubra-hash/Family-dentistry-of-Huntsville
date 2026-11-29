@@ -23,7 +23,7 @@ export default function TestimonialsSection() {
 
             {/* Giant rating number */}
             <div className="flex items-end gap-5 mb-6">
-              <div className="font-serif text-[9rem] font-bold text-ink leading-none">{practice.google.rating}</div>
+              <div className="font-fredoka text-[9rem] font-bold text-ink leading-none">{practice.google.rating}</div>
               <div className="pb-5">
                 <div className="flex gap-1 mb-2">
                   {[...Array(5)].map((_, i) => <Star key={i} size={20} className="fill-gold-500 text-gold-500" />)}
@@ -77,14 +77,14 @@ export default function TestimonialsSection() {
               </div>
 
               {/* Quote */}
-              <blockquote className="font-serif text-xl sm:text-2xl text-ink leading-relaxed mb-7 italic">
+              <blockquote className="font-fredoka text-xl sm:text-2xl text-ink leading-relaxed mb-7 italic">
                 "{t.quote}"
               </blockquote>
 
               {/* Attribution */}
               <div className="flex items-center justify-between flex-wrap gap-3 pt-5 border-t border-gray-100">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-crimson-700 flex items-center justify-center text-white font-bold font-serif">
+                  <div className="w-10 h-10 bg-crimson-700 flex items-center justify-center text-white font-bold font-fredoka">
                     {t.name.charAt(0)}
                   </div>
                   <div>

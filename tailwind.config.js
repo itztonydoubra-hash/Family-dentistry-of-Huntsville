@@ -34,8 +34,10 @@ export default {
         ink:   '#1a1a1a',
       },
       fontFamily: {
-        sans:  ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
-        serif: ['Playfair Display', 'Georgia', 'Cambria', 'serif'],
+        sans:    ['Nunito', 'system-ui', 'sans-serif'],
+        display: ['Fredoka', 'system-ui', 'sans-serif'],
+        nunito:  ['Nunito', 'system-ui', 'sans-serif'],
+        fredoka: ['Fredoka', 'system-ui', 'sans-serif'],
       },
       animation: {
         'spin-slow':   'spin 25s linear infinite',

@@ -14,7 +14,7 @@ export default function TeamPreview() {
         <div className={`mb-14 ${inView ? 'animate-fade-up' : 'opacity-0'}`}>
           <span className="sans-label text-crimson-700 mb-3 block">The People Behind Your Smile</span>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-ink leading-tight">
+            <h2 className="font-fredoka text-4xl sm:text-5xl lg:text-6xl text-ink leading-tight">
               Meet Our<br /><span className="italic text-crimson-700">Team.</span>
             </h2>
             <Link to="/team" className="btn-outline self-start sm:self-auto inline-flex text-sm shrink-0">
@@ -45,7 +45,7 @@ export default function TeamPreview() {
               </div>
 
               {/* Info */}
-              <h3 className="font-serif font-bold text-ink text-lg leading-tight">{member.name}</h3>
+              <h3 className="font-fredoka font-bold text-ink text-lg leading-tight">{member.name}</h3>
               <p className="text-crimson-700 text-xs font-bold uppercase tracking-wider mt-0.5 mb-2">{member.role}</p>
               <p className="text-gray-400 text-xs mb-3">{member.credentials}</p>
 

@@ -17,7 +17,7 @@ export default function FAQPreview() {
           {/* Left — sticky heading */}
           <div className={`lg:sticky lg:top-28 ${inView ? 'animate-slide-right' : 'opacity-0'}`}>
             <span className="sans-label text-gold-400 mb-3 block">Common Questions</span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-white mb-5">
+            <h2 className="font-fredoka text-3xl sm:text-4xl text-white mb-5">
               Got<br /><span className="italic text-gold-400">Questions?</span>
             </h2>
             <div className="w-12 h-1 bg-crimson-700 mb-6" />

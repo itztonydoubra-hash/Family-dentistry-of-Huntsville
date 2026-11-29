@@ -16,7 +16,7 @@ export default function ServicesGrid() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className={inView ? 'animate-slide-right' : 'opacity-0'}>
             <span className="sans-label text-gold-400 mb-3 block">What We Do</span>
-            <h2 className="font-serif text-white text-4xl sm:text-5xl lg:text-6xl leading-tight">
+            <h2 className="font-fredoka text-white text-4xl sm:text-5xl lg:text-6xl leading-tight">
               Services Designed<br />
               <span className="italic text-gold-400">Around You.</span>
             </h2>
@@ -42,7 +42,7 @@ export default function ServicesGrid() {
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6">
               <span className="text-gold-400 text-2xl mb-2 block">{featured[0]?.emoji}</span>
-              <h3 className="font-serif text-white text-2xl sm:text-3xl mb-2">{featured[0]?.name}</h3>
+              <h3 className="font-fredoka text-white text-2xl sm:text-3xl mb-2">{featured[0]?.name}</h3>
               <p className="text-white/60 text-sm mb-4 line-clamp-2">{featured[0]?.summary}</p>
               <span className="inline-flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-wider group-hover:gap-4 transition-all">
                 Learn More <ArrowRight size={12} />
@@ -59,7 +59,7 @@ export default function ServicesGrid() {
               style={{ animationDelay: `${(i + 1) * 60}ms` }}>
               <div>
                 <span className="text-2xl mb-3 block">{service.emoji}</span>
-                <h3 className="font-serif text-white text-base sm:text-lg leading-tight mb-2">{service.name}</h3>
+                <h3 className="font-fredoka text-white text-base sm:text-lg leading-tight mb-2">{service.name}</h3>
                 <p className="text-white/40 text-xs line-clamp-2">{service.tagline}</p>
               </div>
               <div className="flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-wider mt-4 group-hover:gap-4 transition-all">
@@ -78,7 +78,7 @@ export default function ServicesGrid() {
             { n: 'TX', l: 'Licensed Practice' },
           ].map(stat => (
             <div key={stat.l} className="bg-ink text-center py-6 px-4">
-              <div className="font-serif text-3xl font-bold text-gold-400">{stat.n}</div>
+              <div className="font-fredoka text-3xl font-bold text-gold-400">{stat.n}</div>
               <div className="text-white/40 text-xs mt-1 uppercase tracking-wider">{stat.l}</div>
             </div>
           ))}

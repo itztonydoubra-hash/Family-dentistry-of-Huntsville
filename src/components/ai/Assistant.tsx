@@ -99,7 +99,7 @@ export default function Assistant() {
           {/* Header */}
           <div className="bg-crimson-700 px-5 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-gold-500 flex items-center justify-center font-serif font-bold text-white text-lg">F</div>
+              <div className="w-9 h-9 bg-gold-500 flex items-center justify-center font-fredoka font-bold text-white text-lg">F</div>
               <div>
                 <div className="text-white font-bold text-sm">Ask Us Anything</div>
                 <div className="text-crimson-200 text-xs">Family Dentistry · Huntsville, TX</div>

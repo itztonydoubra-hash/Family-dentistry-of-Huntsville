@@ -72,7 +72,7 @@ export default function Navbar() {
                 </svg>
               </div>
               <div>
-                <div className="font-serif font-bold text-ink text-[15px] leading-tight">Family Dentistry</div>
+                <div className="font-fredoka font-bold text-ink text-[15px] leading-tight">Family Dentistry</div>
                 <div className="sans-label text-crimson-700 text-[9px] leading-tight">of Huntsville, TX</div>
               </div>
             </Link>
