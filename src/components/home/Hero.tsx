@@ -1,207 +1,186 @@
 import { useState } from 'react';
-import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
+import { ArrowRight, Phone, Star, CheckCircle, Calendar } from 'lucide-react';
 import { practice } from '../../data/practice';
-import { services } from '../../data/services';
 
-interface BookingForm {
-  name: string;
-  phone: string;
-  email: string;
-  service: string;
-  date: string;
-  patientType: 'new' | 'existing';
-}
+export default function Hero() {
+  const [form, setForm] = useState({ name: '', phone: '', service: '', date: '' });
+  const [sent, setSent] = useState(false);
 
-export function Hero() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-  const [form, setForm] = useState<BookingForm>({
-    name: '', phone: '', email: '', service: '', date: '', patientType: 'new',
-  });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSent(true);
   };
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden" aria-label="Hero section">
-      {/* Background image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&h=1080&fit=crop&q=85')" }}
-        role="presentation"
-      />
-      {/* Overlay */}
-      <div className="bg-hero absolute inset-0" />
+    <section className="bg-cream overflow-hidden" aria-label="Welcome" id="main-content">
+      {/* ── TOP SPLIT HERO ── */}
+      <div className="grid lg:grid-cols-2 min-h-[92vh]">
 
-      {/* Animated circles */}
-      <div className="absolute top-20 left-10 w-72 h-72 rounded-full border-2 border-crimson-500/20 animate-spin-slow pointer-events-none" />
-      <div className="absolute top-40 left-20 w-48 h-48 rounded-full border border-gold-500/20 animate-float pointer-events-none" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 rounded-full border-2 border-gold-400/10 animate-spin-slow pointer-events-none" />
-      <div className="absolute top-1/2 left-1/3 w-32 h-32 rounded-full bg-crimson-500/5 animate-float-slow pointer-events-none" />
+        {/* LEFT — editorial dark panel */}
+        <div className="bg-ink relative flex flex-col justify-between p-8 md:p-14 lg:p-16 overflow-hidden">
 
-      <div className="wrap relative z-10 w-full py-24 lg:py-32" ref={ref}>
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left column */}
-          <div className={`text-white transition-all duration-700 ${inView ? 'animate-slide-left' : 'opacity-0'}`}>
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-gold-500/20 border border-gold-500/40 rounded-full px-4 py-2 mb-6">
-              <span className="text-gold-400 text-sm">⭐</span>
-              <span className="text-gold-300 text-xs font-bold tracking-wide uppercase">Huntsville's Trusted Family Dentist</span>
-            </div>
+          {/* Background texture dots */}
+          <div className="absolute inset-0 opacity-[0.04]"
+            style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
 
-            <h1 className="display-xl text-white mb-6 text-balance">
-              Exceptional Dental Care for{' '}
-              <span className="text-gradient-gold">Your Whole Family</span>
+          {/* Top label */}
+          <div className="relative z-10 flex items-center gap-3">
+            <span className="accent-line block" />
+            <span className="sans-label text-gold-400">Huntsville, TX</span>
+          </div>
+
+          {/* Main headline */}
+          <div className="relative z-10 flex-1 flex flex-col justify-center py-12">
+            <h1 className="font-serif text-white leading-[0.95] tracking-tight">
+              <span className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl block">Your</span>
+              <span className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl block italic text-gold-400">Family</span>
+              <span className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl block">Deserves</span>
+              <span className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl block text-crimson-400">the Best.</span>
             </h1>
 
-            <p className="body-lg text-white/80 mb-8 max-w-lg">
-              {practice.tagline}. Proudly serving Huntsville, TX with compassionate, state-of-the-art dentistry for every member of your family.
+            <p className="mt-8 text-white/60 text-base sm:text-lg leading-relaxed max-w-sm font-light">
+              Quality dentistry in a caring, comfortable environment — serving families across Huntsville, TX.
             </p>
 
-            {/* Features */}
-            <ul className="space-y-3 mb-10">
-              {[
-                'Family & Cosmetic Dentistry',
-                'Dental Implants',
-                'Sedation Available',
-                'All Ages Welcome',
-                'State-of-the-Art Technology',
-              ].map(feat => (
-                <li key={feat} className="flex items-center gap-3 text-white/90 text-sm font-medium">
-                  <div className="w-5 h-5 rounded-full bg-gold-500 flex items-center justify-center flex-shrink-0">
-                    <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/></svg>
-                  </div>
-                  {feat}
-                </li>
-              ))}
-            </ul>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4 mb-10">
-              <Link to="/contact" className="btn-gold text-sm">
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd"/></svg>
-                Book Appointment
-              </Link>
-              <a href={`tel:${practice.contact.phoneRaw}`} className="btn-outline-white text-sm">
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
-                Call Us Now
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-3 mt-8">
+              <a href="#book" onClick={e => { e.preventDefault(); document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' }); }}
+                className="inline-flex items-center gap-3 bg-crimson-700 text-white font-bold text-sm px-7 py-4
+                           shadow-[4px_4px_0px_#f59e0b] hover:shadow-[2px_2px_0px_#f59e0b]
+                           hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-200">
+                Book Appointment <ArrowRight size={16} />
+              </a>
+              <a href={`tel:${practice.contact.phoneRaw}`}
+                className="inline-flex items-center gap-3 border-2 border-white/30 text-white font-bold text-sm px-7 py-4
+                           hover:border-gold-400 hover:text-gold-400 transition-all duration-200">
+                <Phone size={15} /> Call Us
               </a>
             </div>
 
-            {/* Stats */}
-            <div className="flex flex-wrap gap-6 pt-6 border-t border-white/20">
+            {/* Trust signals */}
+            <div className="flex flex-wrap items-center gap-5 mt-10 pt-8 border-t border-white/10">
               <div className="flex items-center gap-2">
-                <div className="flex text-gold-400">{'★★★★★'.split('').map((s, i) => <span key={i}>{s}</span>)}</div>
-                <span className="text-white/70 text-sm">5-Star Rating</span>
+                <div className="flex">
+                  {[...Array(5)].map((_, i) => <Star key={i} size={14} className="fill-gold-400 text-gold-400" />)}
+                </div>
+                <span className="text-white/60 text-xs">5-Star Rated</span>
               </div>
-              <div className="text-white/40">|</div>
-              <div className="text-white/70 text-sm flex items-center gap-1.5">
-                <span>📍</span> Huntsville, TX
-              </div>
-              <div className="text-white/40">|</div>
-              <div className="text-white/70 text-sm flex items-center gap-1.5">
-                <span>👨‍👩‍👧‍👦</span> All Ages Welcome
-              </div>
+              <div className="w-px h-5 bg-white/20" />
+              <div className="text-white/60 text-xs">Huntsville, TX 🤠</div>
+              <div className="w-px h-5 bg-white/20" />
+              <div className="text-white/60 text-xs">All Ages Welcome</div>
             </div>
           </div>
 
-          {/* Right column — Booking form */}
-          <div className={`transition-all duration-700 delay-200 ${inView ? 'animate-slide-right' : 'opacity-0'}`}>
-            <div className="glass rounded-3xl p-7 shadow-card-lg">
-              <div className="mb-6">
-                <h2 className="text-white font-extrabold text-xl mb-1">Book Your Appointment</h2>
-                <p className="text-white/60 text-sm">We'll confirm within one business day</p>
+          {/* Bottom rating badge */}
+          <div className="relative z-10 inline-flex items-center gap-3 border border-white/15 bg-white/5 px-5 py-3 self-start">
+            <div className="text-3xl font-serif font-bold text-white">5.0</div>
+            <div>
+              <div className="flex gap-0.5 mb-0.5">
+                {[...Array(5)].map((_, i) => <Star key={i} size={11} className="fill-gold-400 text-gold-400" />)}
               </div>
+              <div className="text-white/50 text-[11px]">Google Reviews</div>
+            </div>
+          </div>
+        </div>
 
-              {submitted ? (
-                <div className="text-center py-8">
-                  <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-4">
-                    <svg className="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg>
-                  </div>
-                  <h3 className="text-white font-bold text-lg mb-2">Request Received!</h3>
-                  <p className="text-white/60 text-sm mb-4">Thank you! We'll be in touch shortly to confirm your appointment.</p>
-                  <button onClick={() => setSubmitted(false)} className="btn-gold !py-2.5 text-sm">Book Another</button>
+        {/* RIGHT — image with floating booking card */}
+        <div className="relative bg-gray-100 min-h-[50vh] lg:min-h-0">
+          {/* Full-bleed dental image */}
+          <img
+            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&h=1100&fit=crop&q=85"
+            alt="Modern dental practice"
+            className="w-full h-full object-cover"
+            loading="eager"
+          />
+
+          {/* Dark gradient at bottom */}
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
+
+          {/* Floating booking form card */}
+          <div id="book" className="absolute bottom-6 right-6 left-6 lg:left-auto lg:w-72 bg-white shadow-float-lg p-6">
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-1.5 h-6 bg-crimson-700" />
+              <div>
+                <h2 className="font-serif font-bold text-ink text-base">Request Appointment</h2>
+                <p className="text-gray-400 text-xs">We'll confirm within 2 hours</p>
+              </div>
+            </div>
+
+            {sent ? (
+              <div className="text-center py-4">
+                <CheckCircle size={36} className="text-green-500 mx-auto mb-2" />
+                <p className="font-semibold text-sm text-ink">Request Sent!</p>
+                <p className="text-gray-400 text-xs mt-1">We'll be in touch shortly.</p>
+              </div>
+            ) : (
+              <form onSubmit={submit} className="space-y-4">
+                <div>
+                  <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Full Name *</label>
+                  <input type="text" required placeholder="Your name"
+                    value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
+                    className="field w-full" />
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-white/70 text-xs font-semibold mb-1.5" htmlFor="hero-name">Full Name *</label>
-                      <input id="hero-name" name="name" type="text" value={form.name} onChange={handleChange} required placeholder="Your full name" className="field-dark" />
-                    </div>
-                    <div>
-                      <label className="block text-white/70 text-xs font-semibold mb-1.5" htmlFor="hero-phone">Phone *</label>
-                      <input id="hero-phone" name="phone" type="tel" value={form.phone} onChange={handleChange} required placeholder="(936) XXX-XXXX" className="field-dark" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-white/70 text-xs font-semibold mb-1.5" htmlFor="hero-email">Email</label>
-                    <input id="hero-email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="your@email.com" className="field-dark" />
-                  </div>
-                  <div>
-                    <label className="block text-white/70 text-xs font-semibold mb-1.5" htmlFor="hero-service">Service Needed</label>
-                    <select id="hero-service" name="service" value={form.service} onChange={handleChange} className="field-dark">
-                      <option value="">Select a service...</option>
-                      {services.map(s => <option key={s.id} value={s.id}>{s.emoji} {s.name}</option>)}
-                      <option value="other">Other / Not Sure</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-white/70 text-xs font-semibold mb-1.5" htmlFor="hero-date">Preferred Date</label>
-                    <input id="hero-date" name="date" type="date" value={form.date} onChange={handleChange} className="field-dark" min={new Date().toISOString().split('T')[0]} />
-                  </div>
-                  <div>
-                    <fieldset>
-                      <legend className="block text-white/70 text-xs font-semibold mb-2">Patient Type</legend>
-                      <div className="flex gap-4">
-                        {(['new', 'existing'] as const).map(pt => (
-                          <label key={pt} className="flex items-center gap-2 cursor-pointer">
-                            <input
-                              type="radio"
-                              name="patientType"
-                              value={pt}
-                              checked={form.patientType === pt}
-                              onChange={handleChange}
-                              className="accent-gold-500"
-                            />
-                            <span className="text-white/80 text-sm capitalize">{pt} Patient</span>
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
-                  </div>
-                  <button type="submit" className="btn-gold w-full text-sm">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd"/></svg>
-                    Request Appointment
-                  </button>
-                  <p className="text-white/40 text-xs text-center">
-                    🔒 Your information is private and secure. No PHI stored.
-                  </p>
-                </form>
-              )}
-            </div>
+                <div>
+                  <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Phone *</label>
+                  <input type="tel" required placeholder="(936) XXX-XXXX"
+                    value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })}
+                    className="field w-full" />
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Service</label>
+                  <select value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}
+                    className="field w-full cursor-pointer">
+                    <option value="">Select service...</option>
+                    {['Dental Implants', 'Teeth Whitening', 'Dental Cleaning', 'Sedation Dentistry', 'Cosmetic Dentistry', "Children's Dentistry", 'Emergency', 'Other'].map(s => (
+                      <option key={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">Preferred Date</label>
+                  <input type="date" min={new Date().toISOString().split('T')[0]}
+                    value={form.date} onChange={e => setForm({ ...form, date: e.target.value })}
+                    className="field w-full" />
+                </div>
+                <button type="submit"
+                  className="w-full bg-crimson-700 text-white font-bold text-sm py-3.5 flex items-center justify-center gap-2
+                             hover:bg-crimson-800 transition-colors shadow-[3px_3px_0px_#f59e0b]">
+                  <Calendar size={15} /> Request Appointment
+                </button>
+                <p className="text-gray-400 text-[10px] text-center leading-tight">
+                  By submitting, you agree to our <Link to="/privacy-policy" className="underline">Privacy Policy</Link>.
+                  No PHI is stored or transmitted.
+                </p>
+              </form>
+            )}
+          </div>
 
-            {/* Floating badge */}
-            <div className="mt-4 flex justify-end">
-              <div className="bg-gold-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-gold animate-bounce-soft">
-                ✅ New Patients Welcome!
+          {/* Floating specialty tags */}
+          <div className="absolute top-6 left-6 flex flex-col gap-2 hidden lg:flex">
+            {['Dental Implants', 'Cosmetic', 'Sedation', 'Family Care'].map((tag, i) => (
+              <div key={tag} className="bg-white/90 backdrop-blur-sm px-3 py-1.5 text-xs font-bold text-ink
+                                       shadow-sm animate-fade-up"
+                   style={{ animationDelay: `${i * 100}ms` }}>
+                {tag}
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Scroll chevron */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce-soft">
-        <svg className="w-6 h-6 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/></svg>
+      {/* ── MARQUEE STRIP ── */}
+      <div className="bg-crimson-700 py-4 overflow-hidden border-y-4 border-gold-500">
+        <div className="flex whitespace-nowrap marquee-track">
+          {[...Array(2)].map((_, rep) => (
+            <div key={rep} className="flex items-center gap-0 shrink-0">
+              {['✦ Dental Implants', '✦ Teeth Whitening', '✦ Sedation Dentistry', '✦ Family Care', '✦ Cosmetic Dentistry', '✦ Children\'s Dentistry', '✦ Diagnostic Imaging', '✦ Emergency Care', '✦ Huntsville, TX'].map(item => (
+                <span key={item} className="text-white font-bold text-sm uppercase tracking-widest px-10">{item}</span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

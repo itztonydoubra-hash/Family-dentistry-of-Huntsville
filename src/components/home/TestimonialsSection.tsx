@@ -1,107 +1,109 @@
 import { useState } from 'react';
 import { useInView } from 'react-intersection-observer';
-import { practice, testimonials } from '../../data/practice';
+import { Star, Quote, ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { testimonials, practice } from '../../data/practice';
 
-function Stars({ count }: { count: number }) {
-  return (
-    <div className="flex gap-0.5" aria-label={`${count} out of 5 stars`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <svg key={i} className={`w-4 h-4 ${i < count ? 'text-gold-500' : 'text-white/20'}`} fill="currentColor" viewBox="0 0 20 20">
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-        </svg>
-      ))}
-    </div>
-  );
-}
-
-export function TestimonialsSection() {
+export default function TestimonialsSection() {
+  const [idx, setIdx] = useState(0);
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-  const [current, setCurrent] = useState(0);
-
-  const featured = testimonials[current];
+  const prev = () => setIdx(i => (i - 1 + testimonials.length) % testimonials.length);
+  const next = () => setIdx(i => (i + 1) % testimonials.length);
+  const t = testimonials[idx];
 
   return (
-    <section className="section bg-gradient-warm relative overflow-hidden" aria-labelledby="testimonials-heading" ref={ref}>
-      <div className="absolute inset-0 bg-dot-gold opacity-30 pointer-events-none" />
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-crimson-700/20 blur-3xl pointer-events-none" />
+    <section className="bg-cream section overflow-hidden" ref={ref}>
+      <div className="wrap">
 
-      <div className="wrap relative z-10">
-        {/* Header */}
-        <div className={`text-center mb-12 transition-all duration-700 ${inView ? 'animate-fade-up' : 'opacity-0'}`}>
-          <div className="inline-flex items-center gap-2 bg-gold-500/20 border border-gold-500/30 rounded-full px-5 py-2 mb-4">
-            <span className="text-gold-400 text-lg">★</span>
-            <span className="text-gold-300 font-bold text-sm">Google Rating: {practice.google.rating} / 5</span>
-            <span className="text-gold-400 text-lg">★</span>
-          </div>
-          <h2 id="testimonials-heading" className="display-md text-white mb-3">What Our Patients Say</h2>
-          <div className="divider-gold mx-auto" />
-        </div>
+        {/* ── SPLIT LAYOUT ── */}
+        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-16 items-center">
 
-        {/* Featured testimonial */}
-        <div className={`max-w-3xl mx-auto mb-12 transition-all duration-700 delay-200 ${inView ? 'animate-fade-up' : 'opacity-0'}`}>
-          <div className="glass rounded-3xl p-8 text-center relative">
-            <div className="text-5xl text-crimson-400/40 font-serif absolute top-6 left-8">"</div>
-            <Stars count={featured.stars} />
-            <blockquote className="text-white/90 text-lg italic leading-relaxed my-6 relative z-10">
-              {featured.quote}
-            </blockquote>
-            <div className="text-gold-400 font-bold text-sm">{featured.name}</div>
-            <div className="text-white/50 text-xs mt-1">{featured.location} · {featured.treatment}</div>
+          {/* Left — big stat + rating */}
+          <div className={inView ? 'animate-slide-right' : 'opacity-0'}>
+            <span className="sans-label text-crimson-700 mb-4 block">What Patients Say</span>
 
-            {/* Nav */}
-            <div className="flex items-center justify-center gap-4 mt-6">
-              <button
-                onClick={() => setCurrent(c => (c - 1 + testimonials.length) % testimonials.length)}
-                className="w-10 h-10 rounded-full border border-white/20 text-white/60 hover:bg-white/10 hover:text-white flex items-center justify-center transition-all"
-                aria-label="Previous review"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7"/></svg>
+            {/* Giant rating number */}
+            <div className="flex items-end gap-5 mb-6">
+              <div className="font-serif text-[9rem] font-bold text-ink leading-none">{practice.google.rating}</div>
+              <div className="pb-5">
+                <div className="flex gap-1 mb-2">
+                  {[...Array(5)].map((_, i) => <Star key={i} size={20} className="fill-gold-500 text-gold-500" />)}
+                </div>
+                <p className="text-gray-500 text-sm font-medium">{practice.google.reviews}+ Google Reviews</p>
+                <a href={practice.google.link} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-crimson-700 text-xs font-bold mt-2 hover:underline">
+                  Read on Google <ExternalLink size={11} />
+                </a>
+              </div>
+            </div>
+
+            {/* Accent */}
+            <div className="accent-line mb-6" />
+
+            <p className="text-gray-500 text-sm leading-relaxed mb-8 max-w-xs">
+              Real experiences from real families across Huntsville, TX.
+            </p>
+
+            {/* Navigation */}
+            <div className="flex gap-3">
+              <button onClick={prev}
+                className="w-12 h-12 border-2 border-ink flex items-center justify-center hover:bg-ink hover:text-white transition-colors"
+                aria-label="Previous review">
+                <ArrowLeft size={16} />
               </button>
-              <div className="flex gap-1.5">
+              <button onClick={next}
+                className="w-12 h-12 border-2 border-crimson-700 bg-crimson-700 text-white flex items-center justify-center hover:bg-crimson-800 transition-colors"
+                aria-label="Next review">
+                <ArrowRight size={16} />
+              </button>
+              <div className="flex items-center gap-2 ml-2">
                 {testimonials.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrent(i)}
-                    className={`rounded-full transition-all ${i === current ? 'w-6 h-2 bg-gold-500' : 'w-2 h-2 bg-white/30 hover:bg-white/60'}`}
-                    aria-label={`Go to review ${i + 1}`}
-                  />
+                  <button key={i} onClick={() => setIdx(i)}
+                    className={`transition-all duration-300 ${i === idx ? 'w-8 h-2 bg-crimson-700' : 'w-2 h-2 bg-gray-200 hover:bg-gray-400'}`}
+                    aria-label={`Go to review ${i + 1}`} />
                 ))}
               </div>
-              <button
-                onClick={() => setCurrent(c => (c + 1) % testimonials.length)}
-                className="w-10 h-10 rounded-full border border-white/20 text-white/60 hover:bg-white/10 hover:text-white flex items-center justify-center transition-all"
-                aria-label="Next review"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
-              </button>
             </div>
           </div>
-        </div>
 
-        {/* Mini grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {testimonials.slice(0, 3).map((t, i) => (
-            <div
-              key={t.id}
-              className={`glass rounded-2xl p-5 transition-all duration-700 ${inView ? 'animate-fade-up' : 'opacity-0'}`}
-              style={{ animationDelay: `${i * 100}ms` }}
-            >
-              <Stars count={t.stars} />
-              <p className="text-white/70 text-sm italic leading-relaxed mt-3 mb-3 line-clamp-3">{t.quote}</p>
-              <div className="text-gold-400 text-xs font-bold">{t.name}</div>
-              <div className="text-white/40 text-xs">{t.treatment}</div>
+          {/* Right — featured review */}
+          <div className={`relative ${inView ? 'animate-slide-left' : 'opacity-0'}`}>
+            {/* Big quote */}
+            <Quote size={80} className="text-crimson-700/8 absolute -top-4 -left-4" />
+
+            <div className="bg-white p-8 sm:p-10 shadow-float relative">
+              {/* Stars */}
+              <div className="flex gap-1 mb-5">
+                {[...Array(t.stars)].map((_, i) => <Star key={i} size={18} className="fill-gold-500 text-gold-500" />)}
+              </div>
+
+              {/* Quote */}
+              <blockquote className="font-serif text-xl sm:text-2xl text-ink leading-relaxed mb-7 italic">
+                "{t.quote}"
+              </blockquote>
+
+              {/* Attribution */}
+              <div className="flex items-center justify-between flex-wrap gap-3 pt-5 border-t border-gray-100">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-crimson-700 flex items-center justify-center text-white font-bold font-serif">
+                    {t.name.charAt(0)}
+                  </div>
+                  <div>
+                    <div className="font-bold text-ink text-sm">{t.name}</div>
+                    <div className="text-gray-400 text-xs">{t.location}</div>
+                  </div>
+                </div>
+                <span className="text-xs bg-gold-100 text-gold-800 font-semibold px-3 py-1">{t.treatment}</span>
+              </div>
+
+              {/* Placeholder notice */}
+              <p className="text-gray-300 text-[10px] mt-4 pt-3 border-t border-gray-50">
+                [PLACEHOLDER: Replace with genuine consented patient testimonials before launch]
+              </p>
             </div>
-          ))}
-        </div>
 
-        {/* Disclaimer */}
-        <div className={`mt-8 text-center transition-all duration-700 delay-400 ${inView ? 'animate-fade-up' : 'opacity-0'}`}>
-          <p className="text-white/30 text-xs mb-5">
-            ⚠️ All testimonials are placeholder examples. Genuine patient testimonials with written consent must be provided by the practice before publication.
-          </p>
-          <a href={practice.google.link} target="_blank" rel="noopener noreferrer" className="btn-gold !py-2.5 text-sm">
-            ⭐ Leave a Review on Google
-          </a>
+            {/* Red accent line on right */}
+            <div className="absolute -right-2 top-6 bottom-6 w-1 bg-crimson-700" />
+          </div>
         </div>
       </div>
     </section>

@@ -1,22 +1,25 @@
+import { Phone, Zap } from 'lucide-react';
 import { practice } from '../../data/practice';
 
-export function EmergencyStrip() {
+export default function EmergencyStrip() {
   return (
-    <div className="bg-crimson-700 text-white py-3 px-4" role="alert" aria-label="Dental emergency information">
-      <div className="wrap flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center sm:text-left">
-        <div className="flex items-center gap-2">
-          <span className="text-lg animate-pulse">🚨</span>
-          <strong className="text-sm font-bold">Dental Emergency?</strong>
+    <div className="bg-crimson-700 py-3 px-4 border-b-2 border-crimson-900" role="alert">
+      <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <Zap size={16} className="text-gold-400 animate-pulse shrink-0" />
+          <span className="text-white font-bold text-xs tracking-wide uppercase">
+            Dental Emergency? We Reserve Same-Day Slots — Call Immediately
+          </span>
         </div>
-        <span className="hidden sm:block text-white/40">|</span>
-        <span className="text-white/90 text-sm">
-          Call us immediately:{' '}
-          <a href={`tel:${practice.contact.phoneRaw}`} className="font-bold underline underline-offset-2 hover:text-gold-300 transition-colors">
-            {practice.contact.phone}
+        <div className="flex items-center gap-4">
+          <a href={`tel:${practice.contact.phoneRaw}`}
+            className="flex items-center gap-2 bg-white text-crimson-700 font-bold text-xs px-4 py-2 hover:bg-gold-50 transition-colors shadow-[2px_2px_0px_#fbbf24]">
+            <Phone size={12} className="animate-pulse" /> {practice.contact.phone}
           </a>
-        </span>
-        <span className="hidden sm:block text-white/40">|</span>
-        <span className="text-white/70 text-xs">After hours: call main number for voicemail instructions</span>
+          <a href="/emergencies" className="text-white/70 text-xs hover:text-white transition-colors underline">
+            Emergency Guide →
+          </a>
+        </div>
       </div>
     </div>
   );

@@ -1,58 +1,57 @@
 import { useState } from 'react';
-import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
+import { useInView } from 'react-intersection-observer';
+import { Plus, Minus, ArrowRight } from 'lucide-react';
 import { faqs } from '../../data/practice';
 
-export function FAQPreview() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-  const [openId, setOpenId] = useState<number | null>(null);
+export default function FAQPreview() {
+  const [open, setOpen] = useState<number | null>(0);
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 });
   const preview = faqs.slice(0, 6);
 
   return (
-    <section className="section" style={{ background: '#fdf8f1' }} aria-labelledby="faq-heading" ref={ref}>
+    <section className="bg-ink section" ref={ref}>
       <div className="wrap">
-        <div className="grid lg:grid-cols-5 gap-14 items-start">
-          {/* Left sticky column */}
-          <div className={`lg:col-span-2 lg:sticky lg:top-28 transition-all duration-700 ${inView ? 'animate-slide-left' : 'opacity-0'}`}>
-            <div className="pill bg-gold-100 text-gold-700 mb-5">FAQs</div>
-            <h2 id="faq-heading" className="display-md text-charcoal mb-4">
-              Frequently Asked Questions
+        <div className="grid lg:grid-cols-[320px_1fr] gap-16 items-start">
+
+          {/* Left — sticky heading */}
+          <div className={`lg:sticky lg:top-28 ${inView ? 'animate-slide-right' : 'opacity-0'}`}>
+            <span className="sans-label text-gold-400 mb-3 block">Common Questions</span>
+            <h2 className="font-serif text-3xl sm:text-4xl text-white mb-5">
+              Got<br /><span className="italic text-gold-400">Questions?</span>
             </h2>
-            <div className="divider-gold mb-5" />
-            <p className="body-md mb-8">
-              Have questions? We have answers. Browse our most common questions, or contact us for anything else.
+            <div className="w-12 h-1 bg-crimson-700 mb-6" />
+            <p className="text-white/40 text-sm leading-relaxed mb-8">
+              We've answered the most common questions patients ask us. Can't find yours?
             </p>
             <div className="space-y-3">
-              <Link to="/faqs" className="btn-crimson w-full text-sm justify-center">
-                View All FAQs
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
+              <Link to="/contact" className="btn-secondary inline-flex text-sm w-full justify-between">
+                Contact Us <ArrowRight size={14} />
               </Link>
-              <Link to="/contact" className="btn-outline-crimson w-full text-sm justify-center">
-                Ask Us Anything
+              <Link to="/faqs" className="btn-ghost inline-flex text-sm w-full justify-between">
+                All FAQs <ArrowRight size={14} />
               </Link>
             </div>
           </div>
 
-          {/* Right accordion */}
-          <div className={`lg:col-span-3 space-y-3 transition-all duration-700 delay-200 ${inView ? 'animate-slide-right' : 'opacity-0'}`}>
-            {preview.map((faq) => (
-              <div key={faq.id} className="bg-white rounded-2xl shadow-card overflow-hidden">
+          {/* Right — accordion */}
+          <div className={`space-y-0 ${inView ? 'animate-slide-left' : 'opacity-0'}`}>
+            {preview.map((faq, i) => (
+              <div key={faq.id} className="border-b border-white/10 last:border-b-0">
                 <button
-                  onClick={() => setOpenId(openId === faq.id ? null : faq.id)}
-                  className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left hover:bg-crimson-50 transition-colors"
-                  aria-expanded={openId === faq.id}
-                >
-                  <span className="font-semibold text-charcoal text-sm">{faq.q}</span>
-                  <svg
-                    className={`w-5 h-5 flex-shrink-0 text-crimson-700 transition-transform duration-300 ${openId === faq.id ? 'rotate-180' : ''}`}
-                    fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
-                  </svg>
+                  onClick={() => setOpen(open === i ? null : i)}
+                  className="w-full text-left py-5 flex items-start justify-between gap-4 group"
+                  aria-expanded={open === i}>
+                  <span className={`font-semibold text-sm leading-snug transition-colors ${open === i ? 'text-gold-400' : 'text-white group-hover:text-gold-300'}`}>
+                    {faq.q}
+                  </span>
+                  <span className={`shrink-0 w-6 h-6 flex items-center justify-center transition-colors mt-0.5 ${open === i ? 'text-gold-400' : 'text-white/40'}`}>
+                    {open === i ? <Minus size={16} /> : <Plus size={16} />}
+                  </span>
                 </button>
-                {openId === faq.id && (
-                  <div className="px-6 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-50 pt-3 animate-fade-in">
-                    {faq.a}
+                {open === i && (
+                  <div className="pb-5 pr-10">
+                    <p className="text-white/50 text-sm leading-relaxed">{faq.a}</p>
                   </div>
                 )}
               </div>

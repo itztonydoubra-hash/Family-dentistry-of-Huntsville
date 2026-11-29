@@ -1,78 +1,87 @@
-import { useInView } from 'react-intersection-observer';
 import { Link } from 'react-router-dom';
+import { useInView } from 'react-intersection-observer';
+import { ArrowRight } from 'lucide-react';
 import { services } from '../../data/services';
 
-export function ServicesGrid() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+const featured = services.filter(s => s.popular);
+
+export default function ServicesGrid() {
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 });
 
   return (
-    <section className="section bg-white bg-dot-warm" aria-labelledby="services-heading">
-      <div className="wrap" ref={ref}>
+    <section className="bg-ink section" ref={ref}>
+      <div className="wrap">
+
         {/* Header */}
-        <div className={`text-center mb-14 transition-all duration-700 ${inView ? 'animate-fade-up' : 'opacity-0'}`}>
-          <div className="pill bg-gold-100 text-gold-700 mb-4">Our Dental Services</div>
-          <h2 id="services-heading" className="display-md text-charcoal mb-4">
-            Comprehensive Care for Every Smile
-          </h2>
-          <div className="divider-gold mx-auto mb-4" />
-          <p className="body-lg max-w-2xl mx-auto">
-            From routine cleanings to dental implants and smile makeovers — we offer everything your family needs under one roof.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className={inView ? 'animate-slide-right' : 'opacity-0'}>
+            <span className="sans-label text-gold-400 mb-3 block">What We Do</span>
+            <h2 className="font-serif text-white text-4xl sm:text-5xl lg:text-6xl leading-tight">
+              Services Designed<br />
+              <span className="italic text-gold-400">Around You.</span>
+            </h2>
+          </div>
+          <div className={`flex-shrink-0 ${inView ? 'animate-slide-left' : 'opacity-0'}`}>
+            <p className="text-white/50 text-sm max-w-xs mb-4">
+              Comprehensive dental care for every member of your family — all under one roof.
+            </p>
+            <Link to="/services" className="btn-secondary inline-flex text-sm">
+              All Services <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {services.map((s, i) => (
-            <Link
-              key={s.id}
-              to={`/services/${s.id}`}
-              className={`treatment-card card overflow-hidden group transition-all duration-700 ${inView ? 'animate-fade-up' : 'opacity-0'}`}
-              style={{ animationDelay: `${i * 80}ms` }}
-            >
-              {/* Image */}
-              <div className="relative h-44 overflow-hidden">
-                <img
-                  src={s.img}
-                  alt={s.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-crimson-900/70 via-crimson-700/20 to-transparent" />
-                {s.popular && (
-                  <div className="absolute top-3 right-3 bg-gold-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-gold">
-                    Popular
-                  </div>
-                )}
-                <div className="absolute bottom-3 left-3 text-2xl">{s.emoji}</div>
-              </div>
+        {/* ── BENTO GRID ── */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
 
-              {/* Content */}
-              <div className="p-5">
-                <h3 className="font-bold text-charcoal text-base mb-2 group-hover:text-crimson-700 transition-colors">
-                  {s.name}
-                </h3>
-                <p className="text-gray-500 text-sm leading-relaxed mb-3 line-clamp-2">{s.summary}</p>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-gray-400 flex items-center gap-1">
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    {s.duration}
-                  </span>
-                  <span className="text-crimson-700 text-xs font-bold group-hover:gap-2 flex items-center gap-1 transition-all">
-                    Learn More
-                    <svg className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
-                  </span>
-                </div>
+          {/* Large featured card */}
+          <Link to={`/services/${featured[0]?.id}`}
+            className={`col-span-2 row-span-2 relative overflow-hidden group min-h-[380px] ${inView ? 'animate-fade-up' : 'opacity-0'}`}>
+            <img src={featured[0]?.img} alt={featured[0]?.name}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-6">
+              <span className="text-gold-400 text-2xl mb-2 block">{featured[0]?.emoji}</span>
+              <h3 className="font-serif text-white text-2xl sm:text-3xl mb-2">{featured[0]?.name}</h3>
+              <p className="text-white/60 text-sm mb-4 line-clamp-2">{featured[0]?.summary}</p>
+              <span className="inline-flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-wider group-hover:gap-4 transition-all">
+                Learn More <ArrowRight size={12} />
+              </span>
+            </div>
+            {/* Corner accent */}
+            <div className="absolute top-0 right-0 w-16 h-16 bg-crimson-700" />
+          </Link>
+
+          {/* Regular cards */}
+          {featured.slice(1, 7).map((service, i) => (
+            <Link key={service.id} to={`/services/${service.id}`}
+              className={`relative overflow-hidden group bg-white/5 hover:bg-white/10 transition-colors p-6 flex flex-col justify-between min-h-[180px] border border-white/5 hover:border-white/20 ${inView ? 'animate-fade-up' : 'opacity-0'}`}
+              style={{ animationDelay: `${(i + 1) * 60}ms` }}>
+              <div>
+                <span className="text-2xl mb-3 block">{service.emoji}</span>
+                <h3 className="font-serif text-white text-base sm:text-lg leading-tight mb-2">{service.name}</h3>
+                <p className="text-white/40 text-xs line-clamp-2">{service.tagline}</p>
+              </div>
+              <div className="flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-wider mt-4 group-hover:gap-4 transition-all">
+                View <ArrowRight size={11} />
               </div>
             </Link>
           ))}
         </div>
 
-        {/* CTA */}
-        <div className={`text-center mt-12 transition-all duration-700 delay-500 ${inView ? 'animate-fade-up' : 'opacity-0'}`}>
-          <Link to="/services" className="btn-crimson">
-            View All Services
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
-          </Link>
+        {/* Bottom counter row */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/10 mt-3">
+          {[
+            { n: '8+', l: 'Dental Services' },
+            { n: '5★', l: 'Google Rating'   },
+            { n: '100%', l: 'Family Friendly' },
+            { n: 'TX', l: 'Licensed Practice' },
+          ].map(stat => (
+            <div key={stat.l} className="bg-ink text-center py-6 px-4">
+              <div className="font-serif text-3xl font-bold text-gold-400">{stat.n}</div>
+              <div className="text-white/40 text-xs mt-1 uppercase tracking-wider">{stat.l}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
